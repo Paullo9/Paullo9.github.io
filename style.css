@@ -28,11 +28,11 @@
 :root {
   color-scheme: light dark;
 
-  --ash:    #F5F4F0;
-  --panel:  #FFFFFF;
+  --ash:    #E4E6E4;
+  --panel:  #F2F3F1;
   --ink:    #15171A;
-  --muted:  #5C6065;
-  --hair:   #DCDAD3;
+  --muted:  #62676C;
+  --hair:   #C9CCC9;
 
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -46,7 +46,7 @@
 :root,
 :root[data-palette="magma"]   { --accent: #A8431B; --accent-ink: #FFFFFF; }
 :root[data-palette="viridis"] { --accent: #1A6F62; --accent-ink: #FFFFFF; }
-:root[data-palette="mono"]    { --accent: #15171A; --accent-ink: #F5F4F0; }
+:root[data-palette="mono"]    { --accent: #15171A; --accent-ink: #E4E6E4; }
 
 /* -- greys and accents, dark ground -- */
 @media (prefers-color-scheme: dark) {
@@ -66,17 +66,17 @@
 /* The toggle has to win in both directions, so both states are spelled out
    rather than relying on the media query alone. */
 :root[data-theme="light"] {
-  --ash:    #F5F4F0;
-  --panel:  #FFFFFF;
+  --ash:    #E4E6E4;
+  --panel:  #F2F3F1;
   --ink:    #15171A;
-  --muted:  #5C6065;
-  --hair:   #DCDAD3;
+  --muted:  #62676C;
+  --hair:   #C9CCC9;
 }
 
 :root[data-theme="light"],
 :root[data-theme="light"][data-palette="magma"]   { --accent: #A8431B; --accent-ink: #FFFFFF; }
 :root[data-theme="light"][data-palette="viridis"] { --accent: #1A6F62; --accent-ink: #FFFFFF; }
-:root[data-theme="light"][data-palette="mono"]    { --accent: #15171A; --accent-ink: #F5F4F0; }
+:root[data-theme="light"][data-palette="mono"]    { --accent: #15171A; --accent-ink: #E4E6E4; }
 
 :root[data-theme="dark"] {
   --ash:    #121316;
@@ -309,23 +309,14 @@ a { color: inherit; }
 .band { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .band-rule { border-top: 1px solid var(--hair); }
 
-/* A real heading, with a short accent tick above it. It used to be a tiny mono
-   label, which left the page without any typographic hierarchy below the header. */
 .section-label {
-  font-size: clamp(1.5rem, 3.4vw, 2rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  margin: 0 0 1.25rem;
-}
-
-.section-label::before {
-  content: "";
-  display: block;
-  width: 1.75rem;
-  height: 3px;
-  background: var(--accent);
-  margin-bottom: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin: 0 0 1.5rem;
 }
 
 .section-label .num {
@@ -943,86 +934,3 @@ model-viewer {
   .entry { break-inside: avoid; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #666; }
 }
-
-/* ---------- landing hero: the arms, the name, the links ---------- */
-
-.hero-id {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 5vw, 4rem);
-  align-items: center;
-  padding-block: clamp(2.5rem, 8vw, 5.5rem);
-}
-
-.hero-name {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 3vw, 2rem);
-}
-
-.hero-crest {
-  width: clamp(4.5rem, 11vw, 7.5rem);
-  height: auto;
-  flex: none;
-}
-
-.hero-id h1 {
-  font-size: clamp(2.6rem, 7.5vw, 5rem);
-  line-height: 0.95;
-  margin: 0;
-}
-
-@media (max-width: 54rem) {
-  .hero-id { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* The links as ruled rows instead of boxed tiles: any count fits, nothing is
-   left over at the end of a grid row, and long names do not wrap. */
-.link-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--hair);
-}
-
-.link-list a {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.62rem 0.25rem;
-  border-bottom: 1px solid var(--hair);
-  text-decoration: none;
-  transition: padding 0.15s, color 0.15s;
-}
-
-.link-list a:hover { color: var(--accent); padding-inline: 0.6rem 0.25rem; }
-
-.link-list .k {
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  text-transform: uppercase;
-  letter-spacing: 0.11em;
-  color: var(--muted);
-}
-
-.link-list .t { font-weight: 500; letter-spacing: -0.01em; text-align: right; }
-.link-list .t::after { content: " ↗"; color: var(--accent); font-size: 0.8em; }
-.link-list a[data-internal] .t::after { content: " →"; }
-
-/* One line under the demo, where a whole Projects band used to be. */
-.callout {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.9rem 1.5rem;
-  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--hair);
-  border-left: 3px solid var(--accent);
-  background: var(--panel);
-  color: var(--muted);
-}
-
-.callout strong { color: var(--ink); font-weight: 600; }

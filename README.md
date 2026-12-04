@@ -17,7 +17,7 @@ runtime, no web fonts, no analytics, no cookies, no third-party requests.
 | `demo.js` | The interactive 4D-STEM demo. |
 | `vendor/` | `<model-viewer>`, vendored rather than loaded from a CDN. |
 | `assets/` | The LiDAR scan of the lab, raw and cropped. |
-| `assets/` | The family arms and the CV PDF. |
+| `assets/` | The family arms. |
 | `assets/` | Sprite atlas and manifest for the demo. |
 | `tools/` | Dev-only generators for everything in `assets/`. Nothing at runtime uses them. |
 

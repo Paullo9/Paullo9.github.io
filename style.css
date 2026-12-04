@@ -280,7 +280,6 @@ a { color: inherit; }
   box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.35);
 }
 
-.palette button[data-palette="arms"]    { --swatch: linear-gradient(135deg, #0A84C8 45%, #F2B200 55%); }
 .palette button[data-palette="magma"]   { --swatch: linear-gradient(135deg, #6B116E, #FB9062); }
 .palette button[data-palette="viridis"] { --swatch: linear-gradient(135deg, #3B518B, #5EC962); }
 .palette button[data-palette="mono"]    { --swatch: linear-gradient(135deg, #15171A, #C9CCC9); }
@@ -323,9 +322,9 @@ a { color: inherit; }
 .section-label::before {
   content: "";
   display: block;
-  width: 2.5rem;
+  width: 1.75rem;
   height: 3px;
-  background: linear-gradient(90deg, var(--tick-a, var(--accent)), var(--tick-b, var(--accent)));
+  background: var(--accent);
   margin-bottom: 0.9rem;
 }
 
@@ -1137,45 +1136,4 @@ model-viewer {
 @media print {
   .hero-stage { background: none; color: #000; }
   .hero-stage::before { display: none; }
-}
-
-/* ---------- the arms palette ----------
- *
- * The default. Its colours are sampled from assets/crest.png: the blue of the
- * field, the gold of the lion and the green of the leaves. Blue is the accent
- * on a light ground and gold on a dark one, and the hero glow uses both.
- * Appended after the other palettes so that, at equal specificity, it wins.
- */
-
-:root[data-palette="arms"] {
-  --accent: #0B6FB0; --accent-ink: #FFFFFF;
-  --glow-a: #0A5E9E; --glow-b: #F2B200;
-  --tick-a: #0A84C8; --tick-b: #F2B200;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"])[data-palette="arms"] { --accent: #F5B91A; --accent-ink: #101214; }
-}
-
-:root[data-theme="light"][data-palette="arms"] { --accent: #0B6FB0; --accent-ink: #FFFFFF; }
-:root[data-theme="dark"][data-palette="arms"]  { --accent: #F5B91A; --accent-ink: #101214; }
-
-/* A thin line in the three colours of the arms closes the dark stage. */
-.hero-stage::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--glow-a), var(--glow-b));
-}
-
-:root[data-palette="arms"] .hero-stage::after {
-  background: linear-gradient(90deg, #0A84C8, #3A7A14 50%, #F2B200);
-}
-
-:root[data-palette="arms"] .hero-stage::before {
-  background:
-    radial-gradient(30rem 24rem at var(--mx) var(--my), color-mix(in srgb, #F2B200 22%, transparent), transparent 70%),
-    radial-gradient(56rem 42rem at calc(var(--mx) + 14%) calc(var(--my) + 16%), color-mix(in srgb, #0A6FB8 62%, transparent), transparent 72%),
-    radial-gradient(30rem 22rem at 96% 4%, color-mix(in srgb, #3A7A14 30%, transparent), transparent 70%);
 }

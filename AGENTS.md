@@ -74,8 +74,8 @@ The scan (`#lab`) is `loading="lazy"`, so its 4.1 MB GLB is only fetched when a
 visitor scrolls near it. Verified: at a 700 px viewport height the first load is
 3.4 MB instead of 7.5 MB.
 
-`cv.html` is the full CV as HTML, with the PDF as a download rather than an
-`<iframe>`. It carries a print stylesheet. **The CV does not appear on the
+`cv.html` is the full CV as HTML. There is no PDF; a button prints the page,
+and it carries a print stylesheet. **The CV does not appear on the
 landing page** — an excerpt was there and was confusing.
 
 ## Palettes
@@ -217,10 +217,10 @@ JSON-LD `affiliation` names the group and uses the same URL.
 
 ## Open items
 
-1. **The CV PDF exposes a private address and mobile number.** `assets/cv.pdf`
-   is public and contains Donnerscheidtstr. 12 and a phone number. It needs
-   regenerating from the LaTeX source with the university address instead. It is
-   also 9.7 MB, which is a photo that was never downsampled.
+1. **The CV PDF is gone from the site (2026-12-04).** `assets/cv.pdf` carried a
+   private address and mobile number, so Paul had it removed; `cv.html` is the
+   CV now, with a print button instead of a download. The old file is still in
+   the git history. Do not add a PDF back without checking it for private data.
 2. **Demo data publishability — unconfirmed.** Same open question as the
    mac4DSTEM site: the NiCu atlas is real thesis data. Confirm it is cleared.
 3. **No personal Instagram.** Only the group account `@lmn_unisiegen` is linked;

@@ -8,7 +8,7 @@
 <meta name="description" content="Paul Lobpreis — materials scientist in Siegen. Links, a scan of the lab, and a 4D-STEM dataset you can pull apart in the browser.">
 <link rel="canonical" href="https://paullobpreis.com/">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#E4E6E4">
+<meta name="theme-color" content="#F1ECDF">
 
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Paul Lobpreis">
@@ -30,6 +30,7 @@
 </head>
 
 <body>
+<canvas id="lattice" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -48,6 +49,7 @@
     </nav>
     <div class="header-tools">
       <div class="palette" id="palette" role="group" aria-label="Accent colour">
+        <button type="button" data-palette="arms" aria-label="Arms"></button>
         <button type="button" data-palette="magma" aria-label="Magma"></button>
         <button type="button" data-palette="viridis" aria-label="Viridis"></button>
         <button type="button" data-palette="mono" aria-label="Monochrome"></button>
@@ -59,19 +61,33 @@
 
 <main id="main">
 
-  <div class="wrap">
-    <section class="hero hero-quiet">
-      <!-- The name is already in the header, so it is not repeated visibly. It stays
-           in the document as the page's h1 for screen readers and search engines. -->
-      <h1 class="sr-only">Paul Lobpreis</h1>
-      <p>Welcome. Still under construction — more pages to come.</p>
-    </section>
-  </div>
+  <!-- The stage: the arms in a clearing of the lattice. No tagline and no bio; the
+       index below is the page's own sections, not a list of topics. -->
+  <section class="stage" aria-labelledby="name-h">
+    <div class="arms" id="arms">
+      <img src="assets/crest-base.png" alt="The Lobpreis family arms" width="720" height="1076">
+      <img class="lion" src="assets/crest-lion.png" alt="" width="720" height="1076">
+      <img class="star" src="assets/crest-star.png" alt="" width="720" height="1076">
+      <img class="flowers" src="assets/crest-flowers.png" alt="" width="720" height="1076">
+    </div>
+    <h1 id="name-h">Paul Lobpreis</h1>
+    <ul class="stage-index">
+      <li><a href="#links">Elsewhere</a></li>
+      <li><a href="#data">4D-STEM</a></li>
+      <li><a href="#projects">Apps</a></li>
+      <li><a href="#lab">The lab</a></li>
+      <li><a href="cv.html">CV</a></li>
+    </ul>
+    <p class="stage-note" aria-hidden="true">
+      <span>Ni<sub>65</sub>Cu<sub>35</sub> · <span id="lattice-count">0</span> atoms</span>
+      <span class="stage-hint">Move · click</span>
+    </p>
+  </section>
 
   <!-- ---------- links ---------- -->
 
   <div class="wrap">
-    <section class="band band-rule" id="links" aria-labelledby="links-h">
+    <section class="band sheet" id="links" aria-labelledby="links-h">
       <h2 class="section-label" id="links-h">Elsewhere</h2>
 
       <ul class="link-grid">
@@ -113,8 +129,14 @@
         </li>
         <li>
           <a href="https://mac4dstem.com" rel="noopener">
-            <span class="k">Project</span>
-            <span class="t">mac4DSTEM</span>
+            <span class="k">App</span>
+            <span class="t">4DSTEM Studio</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://mac4dstem.com/electron-microscopy-studio/" rel="noopener">
+            <span class="k">App</span>
+            <span class="t">Electron Microscopy Studio</span>
           </a>
         </li>
       </ul>
@@ -124,7 +146,7 @@
   <!-- ---------- 4D-STEM ---------- -->
 
   <div class="wrap">
-    <section class="band band-rule" id="data" aria-labelledby="data-h">
+    <section class="band sheet" id="data" aria-labelledby="data-h">
       <h2 class="section-label" id="data-h">4D-STEM</h2>
 
       <p class="demo-intro">
@@ -173,8 +195,8 @@
               <span>Colour</span>
               <div class="btn-row" id="demo-maps">
                 <button type="button" class="btn" data-map="grey" aria-pressed="false">Grey</button>
-                <button type="button" class="btn" data-map="viridis" aria-pressed="false">Viridis</button>
-                <button type="button" class="btn" data-map="magma" aria-pressed="true">Magma</button>
+                <button type="button" class="btn" data-map="viridis" aria-pressed="true">Viridis</button>
+                <button type="button" class="btn" data-map="magma" aria-pressed="false">Magma</button>
               </div>
             </div>
           </div>
@@ -186,18 +208,30 @@
   <!-- ---------- projects ---------- -->
 
   <div class="wrap">
-    <section class="band band-rule" id="projects" aria-labelledby="projects-h">
-      <h2 class="section-label" id="projects-h">Projects</h2>
+    <section class="band sheet" id="projects" aria-labelledby="projects-h">
+      <h2 class="section-label" id="projects-h">Apps</h2>
 
-      <div class="card">
-        <h3>mac4DSTEM</h3>
-        <p>
-          A free, native macOS app for 4D-STEM analysis — the kind of thing the demo above
-          does, but on real datasets and on the GPU in a laptop. Open source, GPL-3.0.
-        </p>
-        <ul class="btn-row">
-          <li><a class="btn btn-solid" href="https://mac4dstem.com" rel="noopener">mac4dstem.com</a></li>
-        </ul>
+      <div class="card-pair">
+        <div class="card">
+          <h3>4DSTEM Studio</h3>
+          <p>
+            A free, native macOS app for 4D-STEM analysis — the kind of thing the demo above
+            does, but on real datasets and on the GPU in a laptop. Open source, GPL-3.0.
+          </p>
+          <ul class="btn-row">
+            <li><a class="btn btn-solid" href="https://mac4dstem.com" rel="noopener">mac4dstem.com</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Electron Microscopy Studio</h3>
+          <p>
+            Its sibling for TEM and SEM: images, spectra and diffraction, native on Apple
+            silicon. Open source, GPL-3.0.
+          </p>
+          <ul class="btn-row">
+            <li><a class="btn btn-solid" href="https://mac4dstem.com/electron-microscopy-studio/" rel="noopener">Electron Microscopy Studio</a></li>
+          </ul>
+        </div>
       </div>
     </section>
   </div>
@@ -205,7 +239,7 @@
   <!-- ---------- the lab ---------- -->
 
   <div class="wrap">
-    <section class="band band-rule" id="lab" aria-labelledby="lab-h">
+    <section class="band sheet" id="lab" aria-labelledby="lab-h">
       <h2 class="section-label" id="lab-h">The lab</h2>
 
       <div class="scan-layout">
@@ -289,6 +323,7 @@
 </footer>
 
 <script type="module" src="vendor/model-viewer.min.js"></script>
+<script src="lattice.js" defer></script>
 <script src="scan.js" defer></script>
 <script src="demo.js" defer></script>
 
@@ -316,6 +351,7 @@
     "https://orcid.org/0009-0007-4889-1542",
     "https://www.linkedin.com/in/paullobpreis/",
     "https://github.com/Paullo9",
+    "https://www.instagram.com/paullobpreis/",
     "https://mac4dstem.com"
   ]
 }

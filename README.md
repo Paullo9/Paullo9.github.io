@@ -13,6 +13,7 @@ runtime, no web fonts, no analytics, no cookies, no third-party requests.
 | `cv.html` | The full CV. |
 | `style.css` | All styling for both pages. |
 | `theme.js` | Light/dark toggle and the accent palette picker. |
+| `lattice.js` | The crystal lattice behind the landing page. |
 | `scan.js` | Hotspots and camera positions for the 3D lab scan. |
 | `demo.js` | The interactive 4D-STEM demo. |
 | `vendor/` | `<model-viewer>`, vendored rather than loaded from a CDN. |

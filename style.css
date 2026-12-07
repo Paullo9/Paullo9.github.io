@@ -593,6 +593,14 @@ model-viewer {
 
 .demo-intro { color: var(--muted); max-width: 62ch; margin: 0 0 1.5rem; }
 
+/* Under the app cards the demo starts after a hairline, not a heading. */
+.card-pair + .demo-intro {
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  padding-top: clamp(1.5rem, 3.5vw, 2rem);
+  border-top: 1px solid var(--hair);
+  max-width: none;
+}
+
 .demo-load-row {
   display: flex;
   flex-wrap: wrap;
@@ -732,6 +740,11 @@ model-viewer {
 }
 
 .link-grid li { display: flex; }
+
+/* The CV is the one link that stays on this site, so its tile is twice as wide. */
+@media (min-width: 40rem) {
+  .link-grid li.wide { grid-column: span 2; }
+}
 
 .link-grid a {
   flex: 1;
@@ -1055,30 +1068,10 @@ main, .site-footer { position: relative; z-index: 1; }
 
 /* Each word sits on a patch of the ground so the atoms do not run through it. */
 .stage h1,
-.stage-index a,
 .stage-note span {
   background: var(--ash);
   box-shadow: 0 0 0 0.45rem var(--ash);
 }
-
-.stage-index {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.9rem clamp(1.2rem, 3.4vw, 2.8rem);
-  margin: clamp(1.6rem, 5vh, 3rem) 0 0;
-  padding: 0;
-}
-
-.stage-index a {
-  font-family: var(--serif);
-  font-size: clamp(1.1rem, 2.6vw, 1.8rem);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.stage-index a:hover { color: var(--accent); }
 
 .stage-note {
   position: absolute;

@@ -43,10 +43,16 @@ and an older one below disagree, this one wins.
   the star turns a notch with every ring.
 - **The name under the arms is small and letter-spaced.** A large name was tried
   and rejected. Still no tagline and no bio.
-- **The index under the name lists this page's own sections plus the CV.** Paul
-  rejected a set of topic categories (outdoors, music, …) that a draft invented;
-  do not add categories he has not asked for. The header nav still holds pages
-  only.
+- **The stage holds the arms and the name, nothing else** (Paul, 2026-12-07). An
+  index of sections stood under the name for one iteration and was cut; the
+  sections simply come with scrolling. Paul also rejected a set of topic
+  categories (outdoors, music, …) that a draft invented; do not add categories
+  he has not asked for. The header nav still holds pages only.
+- **Order below the stage: Elsewhere → Apps → The lab.** The CV is the first
+  tile under Elsewhere, twice as wide as the rest; the two apps have no tiles
+  there because their section follows directly. The 4D-STEM demo has no heading of its own any more; it
+  sits under the two app cards as what the apps do (`#data` is still its
+  anchor, the CV links to it). The lab is last and may be removed one day.
 - **Paper, ink and the tinctures of the arms.** The ground is a warm paper tone
   (dark: deep blue-black), headings are set in a system serif, and sections are
   sheets laid on the lattice. A fourth palette, `arms` (blue on paper, gold on

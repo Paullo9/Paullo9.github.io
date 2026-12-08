@@ -1089,7 +1089,7 @@ main, .site-footer { position: relative; z-index: 1; }
   color: var(--muted);
 }
 
-.stage-note sub { font-size: 0.75em; }
+.stage-note #lattice-temp { font-variant-numeric: tabular-nums; }
 
 @media (hover: none) { .stage-hint { visibility: hidden; } }
 

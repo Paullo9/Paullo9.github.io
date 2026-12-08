@@ -35,7 +35,10 @@ and an older one below disagree, this one wins.
 - **The ground is a crystal lattice** (`lattice.js`, a fixed canvas behind the
   page): a hexagonal sheet of atoms, 65 % blue and 35 % gold, the Ni65Cu35 alloy
   of the demo dataset. The pointer pushes atoms aside and a click or tap sends a
-  ring through the sheet. It is decoration: it takes no input of its own, stops
+  ring through the sheet. Playing heats it: the note under the arms reads
+  `T = 293 K`, rises with moving and clicking (atoms shake harder), cools back
+  by itself and says "melting" from 1600 K (Paul, 2026-12-08; it replaced the
+  "Ni65Cu35 · N atoms" note). It is decoration: it takes no input of its own, stops
   when at rest, and is drawn once under `prefers-reduced-motion`.
 - **The arms stand in a clearing** at the top of the landing page, in four
   stacked layers (`assets/crest-{base,lion,star,flowers}.png`, written by

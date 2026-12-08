@@ -5,6 +5,10 @@
  * The pointer pushes atoms out of the way, and a click or tap sends a ring
  * through the sheet. Both colours are the tinctures of the family arms.
  *
+ * Playing with it heats it. Moving and clicking put energy in, the atoms
+ * shake harder as the temperature climbs, and left alone the sheet cools back
+ * to room temperature. Keep clicking and it reaches the melting point.
+ *
  * Decoration only. The canvas is fixed behind the page and takes no input of
  * its own; everything is read off window-level pointer events, so nothing on
  * the page is ever blocked by it. The loop stops when the sheet has come to
@@ -22,7 +26,13 @@
   const CU = 0.35;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const arms = document.getElementById('arms');
-  const count = document.getElementById('lattice-count');
+  const thermo = document.getElementById('lattice-temp');
+
+  // Kelvin. Room temperature, and roughly where Ni65Cu35 turns liquid.
+  const ROOM = 293;
+  const MELT = 1600;
+  let T = ROOM;
+  let shown = -1;
 
   let W = 0, H = 0;
   let atoms = [];
@@ -61,7 +71,6 @@
         atoms.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, cu: hash(i, j) < CU });
       }
     }
-    if (count) count.textContent = atoms.length.toLocaleString('en');
     measure();
     wake();
   }
@@ -83,6 +92,12 @@
     const reach = held ? 170 : 110;
     let energy = 0;
 
+    // Newton's cooling towards the room, and a thermal shake that grows with T.
+    T += (ROOM - T) * 0.003;
+    if (T - ROOM < 0.5) T = ROOM;
+    const shake = (T - ROOM) / (MELT - ROOM) * 2.6;
+    showT();
+
     for (let w = waves.length - 1; w >= 0; w--) {
       waves[w].r += 9;
       if (waves[w].r > Math.max(W, H) * 1.3) waves.splice(w, 1);
@@ -93,6 +108,10 @@
       let fx = (a.hx - a.x) * 0.06;
       let fy = (a.hy - a.y) * 0.06;
       let near = 0;
+      if (shake) {
+        fx += (Math.random() - 0.5) * shake;
+        fy += (Math.random() - 0.5) * shake;
+      }
 
       const dx = a.x - px, dy = a.y - py;
       const d = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -142,11 +161,22 @@
     g.globalAlpha = 1;
 
     // Keep going only while something is still moving.
-    if (!still && !document.hidden && (energy > 0.02 || waves.length || px > -1e3)) {
+    if (!still && !document.hidden && (energy > 0.02 || waves.length || px > -1e3 || T > ROOM)) {
       requestAnimationFrame(frame);
     } else {
       running = false;
     }
+  }
+
+  function showT() {
+    const t = Math.round(T);
+    if (!thermo || t === shown) return;
+    shown = t;
+    thermo.textContent = `T = ${t.toLocaleString('en')} K` + (t >= MELT ? ' · melting' : '');
+  }
+
+  function heat(dT) {
+    T = Math.min(T + dT, MELT + 400);
   }
 
   function wake() {
@@ -157,6 +187,7 @@
 
   if (!still) {
     window.addEventListener('pointermove', (e) => {
+      if (px > -1e3) heat(Math.min(Math.hypot(e.clientX - px, e.clientY - py), 80) * (held ? 0.12 : 0.05));
       px = e.clientX; py = e.clientY;
       wake();
     }, { passive: true });
@@ -164,6 +195,7 @@
       held = true;
       px = e.clientX; py = e.clientY;
       waves.push({ x: e.clientX, y: e.clientY, r: 0 });
+      heat(45);
       document.dispatchEvent(new CustomEvent('latticewave'));
       wake();
     }, { passive: true });

@@ -119,8 +119,9 @@ The scan (`#lab`) is `loading="lazy"`, so its 4.1 MB GLB is only fetched when a
 visitor scrolls near it. Verified: at a 700 px viewport height the first load is
 3.4 MB instead of 7.5 MB.
 
-`cv.html` is the full CV as HTML. There is no PDF; a button prints the page,
-and it carries a print stylesheet. **The CV does not appear on the
+`cv.html` is the full CV as HTML. There is no PDF and no print button
+(Paul, 2026-12-08: people should stay on the site); the page still carries a
+print stylesheet for anyone who prints from the browser. **The CV does not appear on the
 landing page** — an excerpt was there and was confusing.
 
 ## Palettes
@@ -264,7 +265,7 @@ JSON-LD `affiliation` names the group and uses the same URL.
 
 1. **The CV PDF is gone from the site (2026-12-04).** `assets/cv.pdf` carried a
    private address and mobile number, so Paul had it removed; `cv.html` is the
-   CV now, with a print button instead of a download. The old file is still in
+   CV now; no download, no print button. The old file is still in
    the git history. Do not add a PDF back without checking it for private data.
 2. **Demo data publishability — unconfirmed.** Same open question as the
    mac4DSTEM site: the NiCu atlas is real thesis data. Confirm it is cleared.

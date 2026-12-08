@@ -1034,7 +1034,7 @@ main, .site-footer { position: relative; z-index: 1; }
    so the flowers, the star and the lion can each move on their own. */
 .arms {
   position: relative;
-  width: min(40vh, 58vw, 30rem);
+  width: min(36vh, 54vw, 26rem);
   aspect-ratio: 720 / 1076;
   filter: drop-shadow(0 1rem 1.3rem rgba(50, 40, 10, 0.2));
 }
@@ -1073,17 +1073,20 @@ main, .site-footer { position: relative; z-index: 1; }
 
 /* Each word sits on a patch of the ground so the atoms do not run through it. */
 .stage h1,
-.stage-note span {
+.stage-note > span {
   background: var(--ash);
   box-shadow: 0 0 0 0.45rem var(--ash);
 }
 
+/* Pinned to the window, so the temperature stays in view while scrolling. */
 .stage-note {
-  position: absolute;
+  position: fixed;
+  z-index: 20;
   left: var(--gutter);
   right: var(--gutter);
-  bottom: 1.4rem;
+  bottom: 1rem;
   margin: 0;
+  pointer-events: none;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -1127,4 +1130,17 @@ main, .site-footer { position: relative; z-index: 1; }
 
 @media print {
   #lattice { display: none; }
+}
+
+/* On a phone the readout floats over the sheets, so it shrinks to a small
+   pill in the corner. */
+@media (max-width: 640px) {
+  .stage-note { left: 0.6rem; bottom: 0.6rem; font-size: 0.6rem; }
+  .stage-note > span#lattice-temp {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    box-shadow: none;
+    background: color-mix(in srgb, var(--ash) 88%, transparent);
+  }
 }

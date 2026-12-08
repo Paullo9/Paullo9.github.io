@@ -144,6 +144,15 @@ field = np.median(a[blue & box][:, :3], axis=0).astype(np.uint8)
 base[charges, :3] = field
 base[charges, 3] = 255
 
+# The charges mask runs into the shield's own top edge beside the helm, which
+# left a notch in the outline above the star. Put back whatever is drawn there
+# that is neither the lion nor the old star.
+edge = charges & ~blue & ~lion_m & ~inside & (yy < 680)
+el, en = ndimage.label(edge)                 # the old star's tips poke out of
+sizes = ndimage.sum(edge, el, range(1, en + 1))   # `inside` as specks: skip them
+edge = np.isin(el, [i + 1 for i, n in enumerate(sizes) if n >= 40])
+base[edge] = a[edge]
+
 print(f'artwork {W} x {H}, field colour {tuple(int(v) for v in field)}')
 save(base, 'crest-base.png')
 save(flowers, 'crest-flowers.png')

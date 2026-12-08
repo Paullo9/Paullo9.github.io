@@ -1,7 +1,7 @@
 /* The landing page's ground: a crystal lattice that gives way to the pointer.
  *
  * A hexagonal sheet of atoms, 65 % blue and 35 % gold — the Ni65Cu35 alloy of
- * the dataset further down the page. Each atom hangs on a spring to its site.
+ * the dataset on this page. Each atom hangs on a spring to its site.
  * The pointer pushes atoms out of the way, and a click or tap sends a ring
  * through the sheet. Both colours are the tinctures of the family arms.
  *

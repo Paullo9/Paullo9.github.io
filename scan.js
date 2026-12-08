@@ -41,7 +41,7 @@
       title: 'Where the data comes off',
       body: `<p>A camera sits under the column. In a 4D-STEM run it records a whole
              diffraction pattern at every point the beam stops at, which is where the
-             dataset further down came from.</p>`,
+             dataset further up came from.</p>`,
       jump: { href: '#data', label: 'That dataset →' },
     },
     tank: {

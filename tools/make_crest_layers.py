@@ -39,6 +39,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'assets', 'crest-source.png')
 OUT = os.path.join(ROOT, 'assets')
 WIDTH = 720
+FRAME = (14, 10, 1010, 1518)  # source px; fixed so the positions below stay put
+OUTLINE = 11          # px at the source's 1024 width: the artwork's black outline
 
 
 def disk(r):
@@ -47,9 +49,26 @@ def disk(r):
 
 
 def cut_out(src):
-    """The same background removal as tools/make_crest.py."""
+    """Cut the artwork out of the glow it was painted on.
+
+    The glow is olive and brown, dark enough near the edges to pass for ink
+    and light enough elsewhere to pass for paint, so neither colour alone
+    finds the edge. Every part of the artwork has a black outline of about
+    the same width, though: take the painted areas, then the black within
+    that width of them, and nothing else.
+    """
     rgb = np.asarray(src).astype(np.float32) / 255.0
-    mask = ndimage.binary_closing(rgb.max(axis=2) > 0.55, structure=disk(14))
+    hi, lo = rgb.max(axis=2), rgb.min(axis=2)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    leaf = (g > r + 0.15) & (g > b + 0.15) & (g > 0.35)
+    glow = (hi < 0.66) & (hi - lo > 0.15) & (r >= g - 0.03)    # olive and brown
+    paint = ndimage.binary_opening(((hi > 0.55) & ~glow) | leaf, structure=disk(2))
+    paint = ndimage.binary_closing(paint, structure=disk(2))
+    paint = ndimage.binary_fill_holes(paint) | paint
+    ink = (hi < 0.22) & (hi - lo < 0.12)
+    near = ndimage.distance_transform_edt(~paint) <= OUTLINE
+    mask = paint | (ink & near)
+    mask = ndimage.binary_opening(mask, structure=disk(1))
     labels, n = ndimage.label(mask)
     if n > 1:
         sizes = ndimage.sum(mask, labels, range(1, n + 1))
@@ -61,11 +80,11 @@ def cut_out(src):
         for i, area in enumerate(ndimage.sum(holes, hl, range(1, hn + 1)), start=1):
             if area < limit:
                 mask |= hl == i
-    alpha = ndimage.gaussian_filter(mask.astype(np.float32), 0.8)
-    alpha = np.clip((alpha - 0.35) / 0.4, 0, 1)
+    alpha = ndimage.gaussian_filter(mask.astype(np.float32), 0.7)
+    alpha = np.clip((alpha - 0.3) / 0.4, 0, 1)
     crest = Image.fromarray(
         np.dstack([np.asarray(src), (alpha * 255).astype(np.uint8)]), mode='RGBA')
-    return crest.crop(crest.getbbox())
+    return crest.crop(FRAME)
 
 
 def largest(mask):
@@ -94,8 +113,8 @@ base = a.copy()
 # ---- flowers ----
 green = (rgb[..., 1] > rgb[..., 0] + 25) & (rgb[..., 1] > rgb[..., 2] + 25)
 fl = np.zeros((H, W), bool)
-fl[:338] = True
-fl[338:362] = green[338:362]
+fl[:343] = True
+fl[343:367] = green[343:367]
 fl &= alpha > 0
 flowers = np.zeros_like(a)
 flowers[fl] = a[fl]
@@ -104,17 +123,17 @@ base[fl] = 0
 # ---- lion and star ----
 blue = (rgb[..., 2] > 150) & (rgb[..., 0] < 60) & (rgb[..., 1] > 90)
 box = np.zeros((H, W), bool)
-box[640:1062, 176:548] = True
+box[645:1067, 176:548] = True
 charges = largest(box & ~blue & (alpha > 0))
-charges[:668, 280:485] = False          # the helm's collar dips into the box here
+charges[:673, 280:485] = False          # the helm's collar dips into the box here
 charges = ndimage.binary_dilation(charges, iterations=2) & box
-charges[:673, 290:430] = False         # ...and its tip sits right on the lion's head
-charges[673, 340:380] = False
+charges[:678, 290:430] = False         # ...and its tip sits right on the lion's head
+charges[678, 340:380] = False
 
 # The star as drawn in the artwork, read off it by eye (see the docstring).
-STAR_X, STAR_Y, STAR_R = 228, 696, 49    # centre and outer radius, ink included
+STAR_X, STAR_Y, STAR_R = 228, 701, 49    # centre and outer radius, ink included
 INK_W = 5.5                              # width of the black outline
-PAW_TOP = 725                            # the paw starts here, under the star
+PAW_TOP = 730                            # the paw starts here, under the star
 GOLD, INK = (254, 187, 0), (1, 2, 1)
 
 
@@ -149,7 +168,7 @@ base[charges, 3] = 255
 # The charges mask runs into the shield's own top edge beside the helm, which
 # left a notch in the outline above the star. Put back whatever is drawn there
 # that is neither the lion nor the old star.
-edge = charges & ~blue & ~lion_m & ~inside & (yy < 680)
+edge = charges & ~blue & ~lion_m & ~inside & (yy < 685)
 el, en = ndimage.label(edge)                 # the old star's tips poke out of
 sizes = ndimage.sum(edge, el, range(1, en + 1))   # `inside` as specks: skip them
 edge = np.isin(el, [i + 1 for i, n in enumerate(sizes) if n >= 40])

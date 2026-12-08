@@ -42,37 +42,52 @@ def disk(r):
 
 
 # ---- cut the artwork out of the glow ----
+# The same cut as tools/make_crest_layers.py; keep the two in step.
+
+OUTLINE = 11          # px at the source's 1024 width: the artwork's black outline
+
+
+def cut_out(src):
+    """Cut the artwork out of the glow it was painted on.
+
+    The glow is olive and brown, dark enough near the edges to pass for ink
+    and light enough elsewhere to pass for paint, so neither colour alone
+    finds the edge. Every part of the artwork has a black outline of about
+    the same width, though: take the painted areas, then the black within
+    that width of them, and nothing else.
+    """
+    rgb = np.asarray(src).astype(np.float32) / 255.0
+    hi, lo = rgb.max(axis=2), rgb.min(axis=2)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    leaf = (g > r + 0.15) & (g > b + 0.15) & (g > 0.35)
+    glow = (hi < 0.66) & (hi - lo > 0.15) & (r >= g - 0.03)    # olive and brown
+    paint = ndimage.binary_opening(((hi > 0.55) & ~glow) | leaf, structure=disk(2))
+    paint = ndimage.binary_closing(paint, structure=disk(2))
+    paint = ndimage.binary_fill_holes(paint) | paint
+    ink = (hi < 0.22) & (hi - lo < 0.12)
+    near = ndimage.distance_transform_edt(~paint) <= OUTLINE
+    mask = paint | (ink & near)
+    mask = ndimage.binary_opening(mask, structure=disk(1))
+    labels, n = ndimage.label(mask)
+    if n > 1:
+        sizes = ndimage.sum(mask, labels, range(1, n + 1))
+        mask = labels == (int(np.argmax(sizes)) + 1)
+    holes = ndimage.binary_fill_holes(mask) & ~mask
+    hl, hn = ndimage.label(holes)
+    if hn:
+        limit = 0.004 * mask.size
+        for i, area in enumerate(ndimage.sum(holes, hl, range(1, hn + 1)), start=1):
+            if area < limit:
+                mask |= hl == i
+    alpha = ndimage.gaussian_filter(mask.astype(np.float32), 0.7)
+    alpha = np.clip((alpha - 0.3) / 0.4, 0, 1)
+    crest = Image.fromarray(
+        np.dstack([np.asarray(src), (alpha * 255).astype(np.uint8)]), mode='RGBA')
+    return crest.crop(crest.getbbox())
+
 
 src = Image.open(SRC).convert('RGB')
-rgb = np.asarray(src).astype(np.float32) / 255.0
-bright = rgb.max(axis=2) > 0.55
-
-# Closing with an element wider than an outline bridges across outlines -- which are
-# flanked by fills on both sides -- without bridging across the background.
-mask = ndimage.binary_closing(bright, structure=disk(14))
-
-# Keep the achievement itself, dropping speckle the glow left behind.
-labels, n = ndimage.label(mask)
-if n > 1:
-    sizes = ndimage.sum(mask, labels, range(1, n + 1))
-    mask = labels == (int(np.argmax(sizes)) + 1)
-
-# Fill the interiors the outlines enclose, but only the small ones.
-holes = ndimage.binary_fill_holes(mask) & ~mask
-hl, hn = ndimage.label(holes)
-if hn:
-    limit = 0.004 * mask.size
-    for i, area in enumerate(ndimage.sum(holes, hl, range(1, hn + 1)), start=1):
-        if area < limit:
-            mask |= hl == i
-
-# Feather by a pixel so the edge is not a staircase at small sizes.
-alpha = ndimage.gaussian_filter(mask.astype(np.float32), 0.8)
-alpha = np.clip((alpha - 0.35) / 0.4, 0, 1)
-
-crest = Image.fromarray(
-    np.dstack([np.asarray(src), (alpha * 255).astype(np.uint8)]), mode='RGBA')
-crest = crest.crop(crest.getbbox())
+crest = cut_out(src)
 print(f'source {src.size} -> artwork {crest.size}')
 
 

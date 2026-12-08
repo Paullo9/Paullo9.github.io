@@ -15,9 +15,13 @@ How the parts are found:
 
 - The flowers are everything above the crown, plus the green of the stems
   where they dip behind it.
-- The lion and the star are whatever inside the shield is not field blue. They
-  touch (the lion holds the star), so they come out as one component; the star
-  is the part of it inside a circle around the star's centre.
+- The lion is whatever inside the shield is not field blue, minus the star. In
+  the artwork the lion's paw covers the star's lower point, so the star cannot
+  be cut out whole. It is drawn instead: a regular hexagram in the artwork's
+  gold and ink, centred where the drawn one is. The page stacks it *behind*
+  the lion, so the paw stays whole and holds a star that is complete and can
+  turn. Lion pixels inside the drawn star are dropped down to the top of the
+  paw (PAW_TOP); below that they are paw and are kept.
 
 The pixel positions below are for the 720 px artwork and belong to this
 drawing. If the source artwork changes, look at the output before trusting it.
@@ -105,9 +109,36 @@ charges = largest(box & ~blue & (alpha > 0))
 charges[:668, 280:485] = False          # the helm's collar dips into the box here
 charges = ndimage.binary_dilation(charges, iterations=2) & box
 
+# The star as drawn in the artwork, read off it by eye (see the docstring).
+STAR_X, STAR_Y, STAR_R = 228, 696, 49    # centre and outer radius, ink included
+INK_W = 5.5                              # width of the black outline
+PAW_TOP = 725                            # the paw starts here, under the star
+GOLD, INK = (254, 187, 0), (1, 2, 1)
+
+
+def hexagram(cx, cy, r):
+    up = [(cx + r * np.cos(np.radians(a)), cy + r * np.sin(np.radians(a))) for a in (-90, 30, 150)]
+    down = [(cx + r * np.cos(np.radians(a)), cy + r * np.sin(np.radians(a))) for a in (90, 210, 330)]
+    return up, down
+
+
+def draw_star():
+    """A hexagram with a mitred outline, supersampled 4x for clean edges."""
+    from PIL import ImageDraw
+    S = 4
+    big = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+    for r, colour in ((STAR_R, INK), (STAR_R - INK_W * 2, GOLD)):
+        # Shrinking a hexagram's outer radius by 2w moves every edge in by w.
+        for tri in hexagram(STAR_X * S, STAR_Y * S, r * S):
+            d.polygon([(x, y) for x, y in tri], fill=colour + (255,))
+    return np.asarray(big.resize((W, H), Image.LANCZOS))
+
+
 yy, xx = np.mgrid[:H, :W]
-star_m = charges & ((xx - 229) ** 2 + (yy - 690) ** 2 <= 47 ** 2)
-lion_m = largest(charges & ~star_m)
+star = draw_star()
+inside = ((xx - STAR_X) ** 2 + (yy - STAR_Y) ** 2 <= (STAR_R + 3) ** 2) & (yy < PAW_TOP)
+lion_m = largest(charges & ~inside)
 
 field = np.median(a[blue & box][:, :3], axis=0).astype(np.uint8)
 base[charges, :3] = field
@@ -116,7 +147,17 @@ base[charges, 3] = 255
 print(f'artwork {W} x {H}, field colour {tuple(int(v) for v in field)}')
 save(base, 'crest-base.png')
 save(flowers, 'crest-flowers.png')
-for mask, name in ((star_m, 'crest-star.png'), (lion_m, 'crest-lion.png')):
-    layer = np.zeros_like(a)
-    layer[mask] = a[mask]
-    save(layer, name)
+save(star, 'crest-star.png')
+lion = np.zeros_like(a)
+lion[lion_m] = a[lion_m]
+
+# Around the star the lion now sits on gold as well as on field blue, so the
+# blue fringe it was cut with would show; drop it there. And the paw's top is a
+# cut, not a drawn edge: give it the artwork's ink outline, two pixels deep.
+near = (xx - STAR_X) ** 2 + (yy - STAR_Y) ** 2 <= (STAR_R + 12) ** 2
+lion[near & blue & lion_m] = 0
+paw = lion[..., 3] > 0
+top = paw & ~np.roll(paw, 1, axis=0) & near & (yy >= PAW_TOP - 1)
+top |= np.roll(top, 1, axis=0) & paw
+lion[top, :3] = INK
+save(lion, 'crest-lion.png')

@@ -1046,7 +1046,7 @@ main, .site-footer { position: relative; z-index: 1; }
 }
 
 .arms .flowers { transform-origin: 50% 32%; animation: sway 6s ease-in-out infinite; }
-.arms .star    { transform-origin: 31.8% 64.1%; transition: transform 0.9s cubic-bezier(.3, .8, .2, 1); }
+.arms .star    { transform-origin: 31.67% 64.68%; transition: transform 1.3s cubic-bezier(.3, .8, .2, 1); }
 .arms .lion    { transform-origin: 46% 95%; transition: transform 0.6s cubic-bezier(.3, .8, .2, 1); }
 .arms:hover .lion { transform: rotate(-5deg) translateY(-1.2%); }
 .arms:hover .flowers { animation-duration: 1.8s; }

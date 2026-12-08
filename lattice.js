@@ -187,13 +187,13 @@
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColours(); wake(); });
 
-  // The star in the arms turns one notch each time a ring is sent out.
+  // The star in the arms turns once all the way round each time a ring is sent out.
   const star = document.querySelector('.arms .star');
   if (star && !still) {
     let turns = 0;
     document.addEventListener('latticewave', () => {
       turns += 1;
-      star.style.transform = `rotate(${turns * 60}deg)`;
+      star.style.transform = `rotate(${turns * 360}deg)`;
     });
   }
 

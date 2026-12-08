@@ -5,14 +5,14 @@
  * wrong colours.
  *
  * Theme "auto" is the absence of data-theme, which lets the prefers-color-scheme
- * block in style.css do the work. The palette always has a value; magma is the
- * default and is written out rather than left implicit, so the picker can show
+ * block in style.css do the work. The palette always has a value; arms (the
+ * tinctures of the family arms) is the default and is written out rather than left implicit, so the picker can show
  * which one is active on first load.
  */
 (() => {
   const THEMES = ['', 'dark', 'light'];
   const LABEL = { '': 'auto', dark: 'dark', light: 'light' };
-  const PALETTES = ['magma', 'viridis', 'mono'];
+  const PALETTES = ['arms', 'magma', 'viridis', 'mono'];
   const root = document.documentElement;
 
   const read = (key, fallback) => {
@@ -33,8 +33,8 @@
   let theme = read('theme', '') || '';
   if (!THEMES.includes(theme)) theme = '';
 
-  let palette = read('palette', 'magma');
-  if (!PALETTES.includes(palette)) palette = 'magma';
+  let palette = read('palette', 'arms');
+  if (!PALETTES.includes(palette)) palette = 'arms';
 
   function applyTheme() {
     if (theme) root.setAttribute('data-theme', theme);
@@ -44,7 +44,7 @@
     if (meta) {
       const dark = theme === 'dark'
         || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      meta.content = dark ? '#121316' : '#E4E6E4';
+      meta.content = dark ? '#0E1420' : '#F1ECDF';
     }
   }
 

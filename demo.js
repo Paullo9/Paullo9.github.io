@@ -68,7 +68,7 @@
   // The demo starts on whichever map the page's accent came from, so picking
   // "magma" in the header and "magma" here mean the same thing. Once the visitor
   // chooses a map explicitly the demo stops following the header.
-  const FROM_PALETTE = { magma: 'magma', viridis: 'viridis', mono: 'grey' };
+  const FROM_PALETTE = { arms: 'viridis', magma: 'magma', viridis: 'viridis', mono: 'grey' };
   let mapName = FROM_PALETTE[document.documentElement.dataset.palette] || 'grey';
   let mapPinned = false;
   let ramp = RAMPS[mapName];       // null = greyscale

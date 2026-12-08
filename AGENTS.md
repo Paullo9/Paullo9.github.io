@@ -1,6 +1,6 @@
 # AGENTS.md — paullobpreis.com
 
-Context for the `Paullo9/Paullo9.github.io` repo. Last updated 2026-08-17.
+Context for the `Paullo9/Paullo9.github.io` repo. Last updated 2026-12-07.
 
 ## What this is
 
@@ -25,6 +25,43 @@ out of that, and both were learned the hard way:
 - **The instruments are not his.** They belong to the chair and to the university.
   An earlier draft read like a private gear list — brand names, spec tables, "our
   TEM lab". Never write it that way again.
+
+## The lattice redesign (2026-12-07)
+
+Paul found the August look too plain and a first redesign (a large name on a dark
+gradient) generic. He picked this direction from eight drafts. Where this section
+and an older one below disagree, this one wins.
+
+- **The ground is a crystal lattice** (`lattice.js`, a fixed canvas behind the
+  page): a hexagonal sheet of atoms, 65 % blue and 35 % gold, the Ni65Cu35 alloy
+  of the demo dataset. The pointer pushes atoms aside and a click or tap sends a
+  ring through the sheet. It is decoration: it takes no input of its own, stops
+  when at rest, and is drawn once under `prefers-reduced-motion`.
+- **The arms stand in a clearing** at the top of the landing page, in four
+  stacked layers (`assets/crest-{base,lion,star,flowers}.png`, written by
+  `tools/make_crest_layers.py`) so the flowers sway, the lion rears on hover and
+  the star turns a notch with every ring.
+- **The name under the arms is small and letter-spaced.** A large name was tried
+  and rejected. Still no tagline and no bio.
+- **The stage holds the arms and the name, nothing else** (Paul, 2026-12-07). An
+  index of sections stood under the name for one iteration and was cut; the
+  sections simply come with scrolling. Paul also rejected a set of topic
+  categories (outdoors, music, …) that a draft invented; do not add categories
+  he has not asked for. The header nav still holds pages only.
+- **Order below the stage: Elsewhere → Apps → The lab.** The CV is the first
+  tile under Elsewhere, twice as wide as the rest; the two apps have no tiles
+  there because their section follows directly. The 4D-STEM demo has no heading of its own any more; it
+  sits under the two app cards as what the apps do (`#data` is still its
+  anchor, the CV links to it). The lab is last and may be removed one day.
+- **Paper, ink and the tinctures of the arms.** The ground is a warm paper tone
+  (dark: deep blue-black), headings are set in a system serif, and sections are
+  sheets laid on the lattice. A fourth palette, `arms` (blue on paper, gold on
+  dark), is the default; the demo starts on viridis with it.
+- **The app was renamed.** mac4DSTEM is now **4DSTEM Studio**, and there is a
+  sibling, **Electron Microscopy Studio**; both live on mac4dstem.com. The
+  section is called Apps.
+- **A private area is planned off-site** (a Nextcloud at a subdomain), not as a
+  password page in this repo.
 
 ## Ground rules
 

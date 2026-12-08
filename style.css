@@ -1,7 +1,8 @@
 /* paullobpreis.com — no build step, no dependencies, no web fonts.
  *
- * Structurally a sibling of mac4dstem.com: same neutral greys, same mono/uppercase
- * label idiom, same hairline rules. The accent is not fixed here though — see the
+ * Paper, ink and the tinctures of the family arms. The mono/uppercase label
+ * idiom and the hairline rules are shared with mac4dstem.com; the ground and
+ * the serif headings are this site's own. The accent is not fixed — see the
  * palette block below.
  *
  * Web fonts are avoided on purpose: embedding Google Fonts is a GDPR problem in
@@ -28,14 +29,17 @@
 :root {
   color-scheme: light dark;
 
-  --ash:    #E4E6E4;
-  --panel:  #F2F3F1;
-  --ink:    #15171A;
-  --muted:  #62676C;
-  --hair:   #C9CCC9;
+  --ash:    #F1ECDF;
+  --panel:  #FBF9F2;
+  --ink:    #1C2330;
+  --muted:  #5F6470;
+  --hair:   #CFC6AE;
 
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Headings only. Every one of these ships with an operating system; nothing is
+     downloaded. */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", "TeX Gyre Pagella", Georgia, serif;
 
   --gutter: clamp(1.25rem, 5vw, 3rem);
   --measure: 68rem;
@@ -51,11 +55,11 @@
 /* -- greys and accents, dark ground -- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ash:    #121316;
-    --panel:  #1A1C20;
-    --ink:    #E7E9E7;
-    --muted:  #9AA0A6;
-    --hair:   #2C3034;
+    --ash:    #0E1420;
+    --panel:  #151C2A;
+    --ink:    #E9E6DC;
+    --muted:  #9AA1AD;
+    --hair:   #2A3344;
   }
   :root:not([data-theme="light"]),
   :root:not([data-theme="light"])[data-palette="magma"]   { --accent: #FB9062; --accent-ink: #101214; }
@@ -66,11 +70,11 @@
 /* The toggle has to win in both directions, so both states are spelled out
    rather than relying on the media query alone. */
 :root[data-theme="light"] {
-  --ash:    #E4E6E4;
-  --panel:  #F2F3F1;
-  --ink:    #15171A;
-  --muted:  #62676C;
-  --hair:   #C9CCC9;
+  --ash:    #F1ECDF;
+  --panel:  #FBF9F2;
+  --ink:    #1C2330;
+  --muted:  #5F6470;
+  --hair:   #CFC6AE;
 }
 
 :root[data-theme="light"],
@@ -79,11 +83,11 @@
 :root[data-theme="light"][data-palette="mono"]    { --accent: #15171A; --accent-ink: #E4E6E4; }
 
 :root[data-theme="dark"] {
-  --ash:    #121316;
-  --panel:  #1A1C20;
-  --ink:    #E7E9E7;
-  --muted:  #9AA0A6;
-  --hair:   #2C3034;
+  --ash:    #0E1420;
+  --panel:  #151C2A;
+  --ink:    #E9E6DC;
+  --muted:  #9AA1AD;
+  --hair:   #2A3344;
 }
 
 :root[data-theme="dark"],
@@ -280,6 +284,7 @@ a { color: inherit; }
   box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.35);
 }
 
+.palette button[data-palette="arms"]    { --swatch: linear-gradient(135deg, #0A78BE 45%, #E3A400 55%); }
 .palette button[data-palette="magma"]   { --swatch: linear-gradient(135deg, #6B116E, #FB9062); }
 .palette button[data-palette="viridis"] { --swatch: linear-gradient(135deg, #3B518B, #5EC962); }
 .palette button[data-palette="mono"]    { --swatch: linear-gradient(135deg, #15171A, #C9CCC9); }
@@ -310,13 +315,22 @@ a { color: inherit; }
 .band-rule { border-top: 1px solid var(--hair); }
 
 .section-label {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--muted);
-  margin: 0 0 1.5rem;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3.6vw, 2.1rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin: 0 0 1.4rem;
+}
+
+/* A short rule in the two tinctures, above every section heading. */
+.section-label::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-bottom: 0.9rem;
+  background: linear-gradient(90deg, var(--atom-a), var(--atom-b));
 }
 
 .section-label .num {
@@ -348,9 +362,10 @@ h2.lead, h3.lead {
 .hero { padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(2rem, 5vw, 3rem); }
 
 .hero h1 {
+  font-family: var(--serif);
   font-size: clamp(2.4rem, 8vw, 4.2rem);
-  font-weight: 600;
-  letter-spacing: -0.045em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1;
   margin: 0 0 1.1rem;
 }
@@ -558,6 +573,7 @@ model-viewer {
 }
 
 .scan-info h3 {
+  font-family: var(--serif);
   font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -576,6 +592,14 @@ model-viewer {
 /* ---------- the 4D-STEM demo ---------- */
 
 .demo-intro { color: var(--muted); max-width: 62ch; margin: 0 0 1.5rem; }
+
+/* Under the app cards the demo starts after a hairline, not a heading. */
+.card-pair + .demo-intro {
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  padding-top: clamp(1.5rem, 3.5vw, 2rem);
+  border-top: 1px solid var(--hair);
+  max-width: none;
+}
 
 .demo-load-row {
   display: flex;
@@ -689,6 +713,7 @@ model-viewer {
 }
 
 .card h3 {
+  font-family: var(--serif);
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -715,6 +740,11 @@ model-viewer {
 }
 
 .link-grid li { display: flex; }
+
+/* The CV is the one link that stays on this site, so its tile is twice as wide. */
+@media (min-width: 40rem) {
+  .link-grid li.wide { grid-column: span 2; }
+}
 
 .link-grid a {
   flex: 1;
@@ -786,6 +816,7 @@ model-viewer {
 }
 
 .entry .what h3 {
+  font-family: var(--serif);
   font-size: 1.02rem;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -933,4 +964,162 @@ model-viewer {
   .band { padding-block: 0.5rem; }
   .entry { break-inside: avoid; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #666; }
+}
+
+/* ---------- the arms palette ----------
+ *
+ * The default. Blue and gold are the field and the lion of the family arms,
+ * sampled from the artwork. Blue is the accent on paper and gold on the dark
+ * ground. Appended after the other palettes so that, at equal specificity, it
+ * wins.
+ */
+
+:root[data-palette="arms"] { --accent: #0B6FB0; --accent-ink: #FFFFFF; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-palette="arms"] { --accent: #F2B200; --accent-ink: #101214; }
+}
+
+:root[data-theme="light"][data-palette="arms"] { --accent: #0B6FB0; --accent-ink: #FFFFFF; }
+:root[data-theme="dark"][data-palette="arms"]  { --accent: #F2B200; --accent-ink: #101214; }
+
+/* ---------- the lattice ----------
+ *
+ * The two kinds of atom keep the colours of the arms whatever palette is
+ * picked; only their brightness follows the theme. lattice.js reads these.
+ */
+
+:root { --atom-a: #0A78BE; --atom-b: #DFA000; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --atom-a: #2A9BE0; --atom-b: #F2B200; }
+}
+
+:root[data-theme="light"] { --atom-a: #0A78BE; --atom-b: #DFA000; }
+:root[data-theme="dark"]  { --atom-a: #2A9BE0; --atom-b: #F2B200; }
+
+#lattice {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Everything else sits above the canvas. */
+main, .site-footer { position: relative; z-index: 1; }
+.site-footer { background: var(--ash); }
+
+/* ---------- the stage ---------- */
+
+.stage {
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vh, 3rem) var(--gutter) clamp(3.5rem, 9vh, 5rem);
+  position: relative;
+  text-align: center;
+}
+
+/* The arms in four stacked layers of the same size (tools/make_crest_layers.py),
+   so the flowers, the star and the lion can each move on their own. */
+.arms {
+  position: relative;
+  width: min(34vh, 44vw, 17rem);
+  aspect-ratio: 720 / 1076;
+  filter: drop-shadow(0 1rem 1.3rem rgba(50, 40, 10, 0.2));
+}
+
+.arms img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.arms .flowers { transform-origin: 50% 32%; animation: sway 6s ease-in-out infinite; }
+.arms .star    { transform-origin: 31.8% 64.1%; transition: transform 0.9s cubic-bezier(.3, .8, .2, 1); }
+.arms .lion    { transform-origin: 46% 95%; transition: transform 0.6s cubic-bezier(.3, .8, .2, 1); }
+.arms:hover .lion { transform: rotate(-5deg) translateY(-1.2%); }
+.arms:hover .flowers { animation-duration: 1.8s; }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.4deg); }
+  50%      { transform: rotate(1.6deg); }
+}
+
+.stage h1 {
+  margin: 1.4rem 0 0;
+  padding-left: 0.42em;            /* balances the trailing letter-space */
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+
+/* Each word sits on a patch of the ground so the atoms do not run through it. */
+.stage h1,
+.stage-note span {
+  background: var(--ash);
+  box-shadow: 0 0 0 0.45rem var(--ash);
+}
+
+.stage-note {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 1.4rem;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stage-note sub { font-size: 0.75em; }
+
+@media (hover: none) { .stage-hint { visibility: hidden; } }
+
+/* ---------- sheets ----------
+ *
+ * Below the stage each section is a sheet of paper laid on the lattice, with
+ * the lattice showing in the gaps between them.
+ */
+
+.sheet {
+  background: var(--ash);
+  border: 1px solid var(--hair);
+  padding-inline: clamp(1.1rem, 4vw, 2.75rem);
+  margin-bottom: clamp(1.75rem, 5vw, 3.5rem);
+  box-shadow: 0 1.5rem 2.5rem -2rem rgba(40, 30, 10, 0.5);
+}
+
+.card-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 0.9rem;
+}
+
+.card-pair .card { display: flex; flex-direction: column; }
+.card-pair .card > p { flex: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .arms .flowers { animation: none; }
+}
+
+@media print {
+  #lattice { display: none; }
 }

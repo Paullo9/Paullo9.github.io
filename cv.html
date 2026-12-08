@@ -8,7 +8,7 @@
 <meta name="description" content="Curriculum vitae of Paul Lobpreis: materials scientist and PhD researcher at the University of Siegen. Positions, degrees, publications and skills.">
 <link rel="canonical" href="https://paullobpreis.com/cv.html">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#E4E6E4">
+<meta name="theme-color" content="#F1ECDF">
 
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Paul Lobpreis">
@@ -41,6 +41,7 @@
     </nav>
     <div class="header-tools">
       <div class="palette" id="palette" role="group" aria-label="Accent colour">
+        <button type="button" data-palette="arms" aria-label="Arms"></button>
         <button type="button" data-palette="magma" aria-label="Magma"></button>
         <button type="button" data-palette="viridis" aria-label="Viridis"></button>
         <button type="button" data-palette="mono" aria-label="Monochrome"></button>
@@ -231,17 +232,29 @@
     <section class="band band-rule" aria-labelledby="proj-h">
       <h2 class="section-label" id="proj-h">Projects</h2>
 
-      <div class="card">
-        <h3>mac4DSTEM</h3>
-        <p>
-          A free, native macOS application for interactive 4D-STEM analysis: virtual imaging,
-          Bragg disk detection, strain and orientation mapping, phase reconstruction. Built
-          with SwiftUI, MLX and Metal so the work runs on the GPU in a laptop instead of a
-          cluster queue. GPL-3.0.
-        </p>
-        <ul class="btn-row">
-          <li><a class="btn btn-solid" href="https://mac4dstem.com" rel="noopener">mac4dstem.com</a></li>
-        </ul>
+      <div class="card-pair">
+        <div class="card">
+          <h3>4DSTEM Studio</h3>
+          <p>
+            A free, native macOS application for interactive 4D-STEM analysis: virtual imaging,
+            Bragg disk detection, strain and orientation mapping, phase reconstruction. Built
+            with SwiftUI, MLX and Metal so the work runs on the GPU in a laptop instead of a
+            cluster queue. GPL-3.0.
+          </p>
+          <ul class="btn-row">
+            <li><a class="btn btn-solid" href="https://mac4dstem.com" rel="noopener">mac4dstem.com</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Electron Microscopy Studio</h3>
+          <p>
+            The sibling app for TEM and SEM images, spectra and diffraction, native on Apple
+            silicon. GPL-3.0.
+          </p>
+          <ul class="btn-row">
+            <li><a class="btn btn-solid" href="https://mac4dstem.com/electron-microscopy-studio/" rel="noopener">Electron Microscopy Studio</a></li>
+          </ul>
+        </div>
       </div>
     </section>
   </div>

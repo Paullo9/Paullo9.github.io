@@ -40,7 +40,9 @@ and an older one below disagree, this one wins.
 - **The arms stand in a clearing** at the top of the landing page, in four
   stacked layers (`assets/crest-{base,lion,star,flowers}.png`, written by
   `tools/make_crest_layers.py`) so the flowers sway, the lion rears on hover and
-  the star turns a notch with every ring.
+  the star turns once round with every ring. The star is drawn, not cut out
+  (the paw covers its lower point in the artwork), and stacked behind the lion
+  so the paw stays whole.
 - **The name under the arms is small and letter-spaced.** A large name was tried
   and rejected. Still no tagline and no bio.
 - **The stage holds the arms and the name, nothing else** (Paul, 2026-12-07). An

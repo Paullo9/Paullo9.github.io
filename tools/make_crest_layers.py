@@ -108,6 +108,8 @@ box[640:1062, 176:548] = True
 charges = largest(box & ~blue & (alpha > 0))
 charges[:668, 280:485] = False          # the helm's collar dips into the box here
 charges = ndimage.binary_dilation(charges, iterations=2) & box
+charges[:673, 290:430] = False         # ...and its tip sits right on the lion's head
+charges[673, 340:380] = False
 
 # The star as drawn in the artwork, read off it by eye (see the docstring).
 STAR_X, STAR_Y, STAR_R = 228, 696, 49    # centre and outer radius, ink included

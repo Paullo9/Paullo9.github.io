@@ -1024,6 +1024,10 @@ main, .site-footer { position: relative; z-index: 1; }
   padding: clamp(1.5rem, 4vh, 3rem) var(--gutter) clamp(3.5rem, 9vh, 5rem);
   position: relative;
   text-align: center;
+  /* Fast clicking on the lattice would otherwise select the arms and name. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* The arms in four stacked layers of the same size (tools/make_crest_layers.py),
@@ -1036,6 +1040,7 @@ main, .site-footer { position: relative; z-index: 1; }
 }
 
 .arms img {
+  -webkit-user-drag: none;
   position: absolute;
   inset: 0;
   width: 100%;

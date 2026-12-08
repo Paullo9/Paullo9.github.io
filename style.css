@@ -284,7 +284,7 @@ a { color: inherit; }
   box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.35);
 }
 
-.palette button[data-palette="arms"]    { --swatch: linear-gradient(135deg, #0A78BE 45%, #E3A400 55%); }
+.palette button[data-palette="arms"]    { --swatch: linear-gradient(135deg, #387EC6 45%, #CE8A2E 55%); }
 .palette button[data-palette="magma"]   { --swatch: linear-gradient(135deg, #6B116E, #FB9062); }
 .palette button[data-palette="viridis"] { --swatch: linear-gradient(135deg, #3B518B, #5EC962); }
 .palette button[data-palette="mono"]    { --swatch: linear-gradient(135deg, #15171A, #C9CCC9); }
@@ -974,14 +974,14 @@ model-viewer {
  * wins.
  */
 
-:root[data-palette="arms"] { --accent: #0B6FB0; --accent-ink: #FFFFFF; }
+:root[data-palette="arms"] { --accent: #2F6DAF; --accent-ink: #FFFFFF; }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"])[data-palette="arms"] { --accent: #F2B200; --accent-ink: #101214; }
+  :root:not([data-theme="light"])[data-palette="arms"] { --accent: #E0A24E; --accent-ink: #101214; }
 }
 
-:root[data-theme="light"][data-palette="arms"] { --accent: #0B6FB0; --accent-ink: #FFFFFF; }
-:root[data-theme="dark"][data-palette="arms"]  { --accent: #F2B200; --accent-ink: #101214; }
+:root[data-theme="light"][data-palette="arms"] { --accent: #2F6DAF; --accent-ink: #FFFFFF; }
+:root[data-theme="dark"][data-palette="arms"]  { --accent: #E0A24E; --accent-ink: #101214; }
 
 /* ---------- the lattice ----------
  *
@@ -989,14 +989,14 @@ model-viewer {
  * picked; only their brightness follows the theme. lattice.js reads these.
  */
 
-:root { --atom-a: #0A78BE; --atom-b: #DFA000; }
+:root { --atom-a: #387EC6; --atom-b: #CE8A2E; }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --atom-a: #2A9BE0; --atom-b: #F2B200; }
+  :root:not([data-theme="light"]) { --atom-a: #5C9BE0; --atom-b: #E0A24E; }
 }
 
-:root[data-theme="light"] { --atom-a: #0A78BE; --atom-b: #DFA000; }
-:root[data-theme="dark"]  { --atom-a: #2A9BE0; --atom-b: #F2B200; }
+:root[data-theme="light"] { --atom-a: #387EC6; --atom-b: #CE8A2E; }
+:root[data-theme="dark"]  { --atom-a: #5C9BE0; --atom-b: #E0A24E; }
 
 #lattice {
   position: fixed;

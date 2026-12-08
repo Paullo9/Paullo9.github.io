@@ -62,12 +62,13 @@ and an older one below disagree, this one wins.
 - **The app was renamed.** mac4DSTEM is now **4DSTEM Studio**, and there is a
   sibling, **Electron Microscopy Studio**; both live on mac4dstem.com. The
   section is called Apps.
-- **Colours follow the painted original** (draft, 2026-12-08): Paul compared the
-  digital artwork with a photo of the painting; its blue was too cyan and its
-  gold too yellow. `tools/recolor_crest.py` maps the artwork's tinctures onto
-  the painting's (blue #387EC6, ochre #CE8A2E, green #5C7B3F) for the crest
-  layers, crest.png and the icons; the lattice atoms and the arms palette use
-  the same blue and ochre. Run it after the other two crest tools.
+- **Colours: Siegen blue and orange** (draft, 2026-12-08). Paul asked for the
+  arms in the University of Siegen's colours, blue #0039A6 (Pantone 293 C) and
+  orange #FF7900 (Pantone 151 C). `tools/recolor_crest.py` maps the artwork's
+  blue and gold onto them for the crest layers, crest.png and the icons, keeping
+  the shading; the lattice atoms and the arms palette use the same two colours.
+  Run it after the other two crest tools. (An alternative draft took the colours
+  of the painted original instead.)
 - **A private area is planned off-site** (a Nextcloud at a subdomain), not as a
   password page in this repo.
 

@@ -10,8 +10,8 @@ and the white of the flowers belong to none and are left alone). A classed
 pixel gets the painting's colour scaled by how light or dark it was relative
 to that tincture's flat fill in the artwork, so highlights and shadows survive.
 
-The target colours were sampled from a photo of the painting, white-balanced
-against its paper, and then set by eye where the photo was too dim.
+The targets are the University of Siegen's blue (#0039A6, Pantone 293 C) and
+orange (#FF7900, Pantone 151 C), as Paul gave them; the green is the painting's.
 
 Run after tools/make_crest.py and tools/make_crest_layers.py; it rewrites the
 four crest-*.png layers, crest.png and the icons in place. Running it twice
@@ -28,8 +28,8 @@ OUT = os.path.join(ROOT, 'assets')
 
 # artwork's flat fill  ->  the painting's colour
 TINCTURES = {
-    'blue':  ((0, 140, 199),  (56, 126, 198)),    # field, mantling, flowers
-    'gold':  ((254, 187, 0),  (206, 138, 46)),    # lion, star, mantling, crown
+    'blue':  ((0, 140, 199),  (0, 57, 166)),    # field, mantling, flowers
+    'gold':  ((254, 187, 0),  (255, 121, 0)),    # lion, star, mantling, crown
     'green': ((58, 122, 20),  (92, 123, 63)),     # leaves and stems
 }
 
